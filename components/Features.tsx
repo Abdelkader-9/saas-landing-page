@@ -1,3 +1,11 @@
+import FeatureCard from "./FeatureCard";
+import Tag from "./Tag";
+import avatar1 from "@/public/images/avatar-ashwin-santiago.jpg"
+import avatar2 from "@/public/images/avatar-florence-shaw.jpg"
+import avatar3 from "@/public/images/avatar-lula-meyers.jpg"
+import Image from "next/image";
+import Avatar from "./Avatar";
+import Key from "./Key";
 const features = [
     "Asset Library",
     "Code Preview",
@@ -8,9 +16,86 @@ const features = [
     "Smart Guides",
 ];
 
-const Features = () => {
+const Features = () => { 
   return (
-    <div>Features</div>
+    <section className="py-24">
+      <div className="container">
+        <div className="flex justify-center">
+          <Tag className="w-[10%]">Features</Tag>
+        </div>
+        <h2 className="text-6xl font-medium text-center mt-6 max-w-2xl mx-auto">Where power meets <span>Simplicty</span></h2>
+      </div>
+      <div className="mt-12 grid grid-cols-1 md:grid-cols-4 lg:grid-cols-3 gap-8">
+            <FeatureCard title="Real-time Collaboration" 
+                        description="Work together seamlessly with conflict-free team editing"
+                        className="col-span-2 lg:col-span-1"
+                    >
+                      <div className="aspect-video flex items-center justify-center">
+                        <Avatar className="z-40">
+                          <Image  src={avatar1} alt="avatar 1" className="rounded-full"
+                          />
+                        </Avatar>
+                        <Avatar className="-ml-6 border-indigo-500 z-30">
+                          <Image  src={avatar2} alt="avatar 2" className="rounded-full"/>
+                        </Avatar>
+                        <Avatar className="-ml-6 border-amber-500 z-20">
+                          <Image  src={avatar3} alt="avatar 3" className="rounded-full"/>
+                        </Avatar>
+                        <Avatar className="-ml-6 border-transparent">
+                          <div className="size-full bg-neutral-700 inline-flex items-center justify-center gap-1">
+                            {Array.from({length:3}).map((_, i)=>(
+                             <span
+                             className="size-1.5 rounded-full bg-white inline-flex"
+                             key={i}
+                             >
+                             </span>
+                            ))}
+
+                          </div>
+                        </Avatar>
+                      </div>
+            </FeatureCard>
+            <FeatureCard title="Interactive Prototyping" 
+                        description="Engage your clients whith prototypes that raect to user actions"
+                        className="col-span-2 lg:col-span-1"
+                      >
+                        <div className="aspect-video flex items-center justify-center">
+                          <p className="text-4xl font-extrabold text-white/20 text-center "
+                          >We've achived{""}
+                          <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                            incredible</span> growth this year </p>
+                        </div>
+            </FeatureCard>
+            <FeatureCard title="Keyboard Quick Actions" 
+                        description="Powerfull commands to help you create designs more quickly "
+                        className="col-span-2 col-start-2 lg:col-span-1 lg:col-start-auto"
+                    >
+                      <div className="aspect-video flex items-center justify-center gap-2">
+                        <Key className="w-28">
+                          shift
+                        </Key>
+                        <Key>
+                          alt
+                        </Key>
+                        <Key>
+                          C
+                        </Key>
+                      </div>
+            </FeatureCard>
+      </div>
+      <div className="mt-8 flex flex-wrap gap-3 justify-center">
+         {features.map((feature=>(
+        <div key={feature}
+        className="bg-neutral-900 border border-white/10 inline-flex px-3 md:px-5 py-1.5 md:py-2 rounded-2xl gap-3 items-center"
+        >
+          <span className="bg-lime-400 text-neutral-950 size-5 rounded-full inline-flex items-center justify-center text-xl">
+            &#10038;
+            </span>
+          <h3 className="font-medium md:text-lg">{feature}</h3>
+        </div>
+      )))} 
+      </div>
+    </section>
   )
 }
 

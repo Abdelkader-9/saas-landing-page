@@ -13,14 +13,15 @@ const navLinks = [
 const Navbar = () => {
   return (
     <nav className='py-10'>
-        <div className=' flex justify-between items-center mx-auto container gap-10 border-1 border-gray-600 rounded-full w-[60%] px-6  py-2 '>
-             <div className=''>
+        <div className=' container mx-auto flex justify-between items-center gap-10 px-6 py-2 border border-gray-600 rounded-full max-w-2xl md:max-w-4xl'>
+             <Link 
+             href="/">
             <Image src={logo} alt="logo-image" width={90} height={90} />
-            </div>
+            </Link>
             <div  className='flex justify-between items-center gap-4 sm:hidden md:flex'>
                 {navLinks.map((link)=>(
                     <Link key={link.label} href={link.href} 
-                    className='text-md font-semibold transition ease-in-out  hover:text-lime-400'
+                    className='text-md font-semibold ttransition-all duration-200  hover:text-lime-400'
                     >
                     {link.label}
                     </Link>
@@ -30,7 +31,7 @@ const Navbar = () => {
                 <Menu className='w-20 h-5  md:hidden '/>
             </div>
              <div className=' hidden  md:flex gap-2 w-auto h-auto'>
-                <Button variant='secondry'> Log in </Button>
+                <Button variant='secondary'> Log in </Button>
                 <Button variant='primary'>Sign up</Button>
             </div>
         </div>
